@@ -1,0 +1,30 @@
+# Führt bei jedem Push und jedem Pull Request alle Tests aus (cargo test).
+# Das Ergebnis steht auf GitHub am Commit: grüner Haken = alle Tests bestanden,
+# rotes Kreuz = mindestens ein Test fehlgeschlagen. Details unter "Actions".
+
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # Linux wie auf dem Server, auf dem nexo-server in der Regel läuft
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      # Merkt sich die kompilierten Abhängigkeiten zwischen den Läufen,
+      # damit nicht jedes Mal alles neu gebaut wird
+      - uses: Swatinem/rust-cache@v2
+
+      # --locked: genau die Versionen aus Cargo.lock verwenden
+      - name: Test
+        run: cargo test --locked
