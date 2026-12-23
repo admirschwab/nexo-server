@@ -326,3 +326,6 @@ async fn send(socket: &mut WebSocket, message: &ServerMessage) -> Option<()> {
 
     socket.send(Message::Text(text.into())).await.ok()
 }
+
+#[cfg(test)]
+mod tests;

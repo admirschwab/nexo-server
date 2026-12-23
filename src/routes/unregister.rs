@@ -76,3 +76,6 @@ pub async fn unregister(
 
     Ok(StatusCode::NO_CONTENT)
 }
+
+#[cfg(test)]
+mod tests;

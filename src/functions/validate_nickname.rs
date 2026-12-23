@@ -8,3 +8,6 @@ pub fn validate_nickname(nickname: &str) -> bool {
             .chars()
             .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
 }
+
+#[cfg(test)]
+mod tests;

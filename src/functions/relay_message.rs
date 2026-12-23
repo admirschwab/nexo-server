@@ -65,3 +65,6 @@ pub fn relay_message(
 
     delivered
 }
+
+#[cfg(test)]
+mod tests;

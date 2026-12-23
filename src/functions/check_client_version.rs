@@ -12,7 +12,15 @@ const INSTALL_COMMAND: &str =
 // Ist sie zu alt, kommt die Meldung für den Nutzer zurück. Der Client zeigt sie
 // an und beendet sich (auch 0.1.0 zeigt den Grund einer AuthError schon an).
 pub fn check_client_version(version: Option<&str>) -> Result<(), String> {
-    let Some(min_version) = read_min_version() else {
+    check_version(version, read_min_version())
+}
+
+// Vergleicht die Version des Clients mit der Mindestversion (None: alles erlaubt)
+fn check_version(
+    version: Option<&str>,
+    min_version: Option<(String, (u64, u64, u64))>,
+) -> Result<(), String> {
+    let Some(min_version) = min_version else {
         return Ok(());
     };
 
@@ -64,3 +72,6 @@ fn parse_version(version: &str) -> Option<(u64, u64, u64)> {
 
     parts.next().is_none().then_some(version)
 }
+
+#[cfg(test)]
+mod tests;

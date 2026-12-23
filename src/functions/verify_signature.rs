@@ -31,3 +31,6 @@ pub fn verify_signature(
 
     Ok(public_key_bytes)
 }
+
+#[cfg(test)]
+mod tests;

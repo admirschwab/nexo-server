@@ -55,3 +55,6 @@ pub const UNREGISTER_CONTEXT: &[u8] = b"nexo-unregister-v1";
 
 // Größere Payloads werden verworfen
 pub const MAX_PAYLOAD_LENGTH: usize = 16 * 1024;
+
+#[cfg(test)]
+mod tests;

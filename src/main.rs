@@ -2,6 +2,8 @@ mod functions;
 mod models;
 mod routes;
 mod state;
+#[cfg(test)]
+mod test_support;
 
 use axum::{
     routing::{any, post},

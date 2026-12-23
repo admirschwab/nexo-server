@@ -98,3 +98,6 @@ impl IpRateLimiter {
             .retain(|_, limiter| !limiter.is_idle());
     }
 }
+
+#[cfg(test)]
+mod tests;

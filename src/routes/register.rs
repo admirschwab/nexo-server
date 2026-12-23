@@ -76,3 +76,6 @@ fn store_user(state: &AppState, request: &RegisterRequest) -> Result<StatusCode,
 
     Ok(StatusCode::CREATED)
 }
+
+#[cfg(test)]
+mod tests;

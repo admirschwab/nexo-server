@@ -29,3 +29,6 @@ pub fn broadcast_online_users(state: &AppState) {
         })
     });
 }
+
+#[cfg(test)]
+mod tests;

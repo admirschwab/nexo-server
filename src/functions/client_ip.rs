@@ -27,3 +27,6 @@ pub fn client_ip(peer: SocketAddr, headers: &HeaderMap, trusted_proxies: &[IpAdd
         .map(|ip| ip.to_canonical())
         .unwrap_or(peer_ip)
 }
+
+#[cfg(test)]
+mod tests;
