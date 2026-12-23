@@ -8,9 +8,9 @@ const MIN_VERSION_FILE: &str = "min_client_version";
 // Dieselben Befehle wie im README des Clients. Der Server weiß nicht, welches
 // System der Client hat, deshalb stehen beide in der Meldung.
 const INSTALL_COMMAND_WINDOWS: &str =
-    "irm https://raw.githubusercontent.com/admirschwab/nexo/main/install.ps1 | iex";
+    "irm https://raw.githubusercontent.com/admirschwab/nexo-cli/main/install.ps1 | iex";
 const INSTALL_COMMAND_UNIX: &str =
-    "curl -fsSL https://raw.githubusercontent.com/admirschwab/nexo/main/install.sh | sh";
+    "curl -fsSL https://raw.githubusercontent.com/admirschwab/nexo-cli/main/install.sh | sh";
 
 // Prüft die Version, die der Client mitschickt. Clients vor 0.2.0 schicken keine.
 // Ist sie zu alt, kommt die Meldung für den Nutzer zurück. Der Client zeigt sie

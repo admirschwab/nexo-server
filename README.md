@@ -1,6 +1,6 @@
 # Nexo Server
 
-**A minimal directory and relay server for [Nexo](https://github.com/admirschwab/nexo),
+**A minimal directory and relay server for [Nexo](https://github.com/admirschwab/nexo-cli),
 the end-to-end encrypted messenger for the terminal.**
 
 The server connects Nexo clients. It knows who is registered and who is online, and passes
