@@ -51,7 +51,9 @@ fn rejection_tells_the_user_what_to_do() {
 
     assert!(message.contains("0.2.5"), "{message}");
     assert!(message.contains("0.2.1"), "{message}");
-    assert!(message.contains(INSTALL_COMMAND), "{message}");
+    // Beide Befehle, der Server kennt das System des Clients nicht
+    assert!(message.contains(INSTALL_COMMAND_WINDOWS), "{message}");
+    assert!(message.contains(INSTALL_COMMAND_UNIX), "{message}");
 
     let message = check_version(None, min("0.2.5")).unwrap_err();
     assert!(message.contains("an older version"), "{message}");

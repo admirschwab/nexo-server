@@ -12,7 +12,7 @@ messages on. It cannot read them: they are encrypted by the clients before they 
 |---|---|---|
 | Public key and nickname | `nexo.db` | Until the user runs `nexo unregister` |
 | Who is online | Memory | While the user is connected |
-| Encrypted messages | Memory | Only while they are passed on, never stored |
+| Encrypted messages, with sender and recipient | Memory | Only while they are passed on, never stored |
 | IP addresses | Memory | Only for the rate limits, forgotten after a short time |
 
 That's all. Nexo itself writes no logs. Deleted accounts are overwritten in `nexo.db` right away
@@ -65,8 +65,8 @@ To make users update, put the oldest client version you still accept into a file
 echo "0.2.0" > min_client_version
 ```
 
-* Older clients can't log in or register. They are shown the required version and the command to
-  install the latest release.
+* Older clients can't log in or register. They are shown the required version and the install
+  commands for Windows and for macOS/Linux.
 * `nexo unregister` always works, so users can delete their account with any version.
 * The file is read on every login, no restart needed.
 * Without the file, every version is accepted.
@@ -157,6 +157,7 @@ See [apache.md](apache.md).
 ```sh
 cd nexo-server
 git pull
+cargo test
 cargo build --release
 sudo install -m 755 target/release/nexo-server /usr/local/bin/nexo-server
 sudo systemctl restart nexo-server
@@ -180,4 +181,21 @@ For reference, the endpoints used by the client:
 | `GET /ws` | WebSocket: login by challenge-response, online list, message relay |
 
 The message format is defined in `src/models/protocol.rs` and must match the client's
-`src/models/protocol.rs`.
+`src/models/protocol.rs`. Tests in `src/models/protocol/tests.rs` pin the exact JSON format, so a
+change that would break existing clients makes them fail.
+
+## Development
+
+Run the tests with:
+
+```sh
+cargo test
+```
+
+They cover login, registration and account deletion, message relay, the online list, rate limits,
+client IPs behind a proxy, the version check and the message format. They need no network and no
+files: the database is kept in memory.
+
+GitHub Actions runs the tests on every push and pull request
+([.github/workflows/test.yml](.github/workflows/test.yml)). The result is shown next to each
+commit on GitHub, details are in the *Actions* tab.

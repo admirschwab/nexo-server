@@ -5,8 +5,12 @@ use std::{fs, io::ErrorKind};
 // Sie wird bei jeder Anmeldung neu gelesen, ändern geht also ohne Neustart.
 const MIN_VERSION_FILE: &str = "min_client_version";
 
-const INSTALL_COMMAND: &str =
+// Dieselben Befehle wie im README des Clients. Der Server weiß nicht, welches
+// System der Client hat, deshalb stehen beide in der Meldung.
+const INSTALL_COMMAND_WINDOWS: &str =
     "irm https://raw.githubusercontent.com/admirschwab/nexo/main/install.ps1 | iex";
+const INSTALL_COMMAND_UNIX: &str =
+    "curl -fsSL https://raw.githubusercontent.com/admirschwab/nexo/main/install.sh | sh";
 
 // Prüft die Version, die der Client mitschickt. Clients vor 0.2.0 schicken keine.
 // Ist sie zu alt, kommt die Meldung für den Nutzer zurück. Der Client zeigt sie
@@ -34,7 +38,9 @@ fn check_version(
 
     Err(format!(
         "This server requires Nexo {} or newer (you have {installed}).\n\
-         Please update by running this in a PowerShell window:\n\n    {INSTALL_COMMAND}",
+         Please update by running the install command again:\n\n\
+         \x20   Windows (PowerShell):  {INSTALL_COMMAND_WINDOWS}\n\
+         \x20   macOS / Linux:         {INSTALL_COMMAND_UNIX}",
         min_version.0
     ))
 }
